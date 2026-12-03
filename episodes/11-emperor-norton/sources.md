@@ -1,8 +1,8 @@
 # 11 Emperor Norton: sources and fact notes
 
 - Wikipedia, "Emperor Norton": https://en.wikipedia.org/wiki/Emperor_Norton
-- The Emperor Norton Trust (history and FAQ): https://www.emperornortontrust.org/
-- Smithsonian Magazine, "The Eccentric Emperor of San Francisco": https://www.smithsonianmag.com/history/emperor-norton-san-francisco-180956953/
+- The Emperor Norton Trust, "Life": https://emperornortontrust.org/emperor/life
+- KQED, "America's Emperor, San Francisco's Treasure: Who Was Emperor Norton?": https://kqed.org/news/11652705/americas-emperor-san-franciscos-treasure-who-was-emperor-norton
 
 - Joshua Norton lost his fortune after a failed attempt to corner the rice market (1852 onward); bankrupt by 1856.
 - On September 17, 1859 he delivered a letter to the San Francisco Daily Evening Bulletin proclaiming himself "Emperor of these United States"; the paper printed it for humorous effect.
