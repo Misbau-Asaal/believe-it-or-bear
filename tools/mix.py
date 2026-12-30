@@ -2,8 +2,8 @@
 """python3 mix.py voice.mp3 music.wav sfx.wav  ->  mix_raw.wav (float32 mono, 48 kHz)
 
 Level lock, no ducking and no compression:
-  music = 50 % of the voice's gated RMS (-6.0 dB)
-  sfx   = 50 % of the voice's gated RMS, then scaled down further if a hit would exceed 0.7x the voice peak.
+  music = 25 % of the voice's gated RMS (-12.0 dB) -- voice-first bed, words always win
+  sfx   = 30 % of the voice's gated RMS, then scaled down further if a hit would exceed 0.55x the voice peak.
 The gate is relative to each signal's own peak, so the measurement does not move when a stem is rescaled."""
 import sys, subprocess, numpy as np
 SR = 48000
@@ -18,9 +18,9 @@ db = lambda a, b: 20 * np.log10(a / b)
 voice, music, sfx = (load(p) for p in sys.argv[1:4])
 N = len(voice); music = np.pad(music, (0, max(0, N - len(music))))[:N]; sfx = np.pad(sfx, (0, max(0, N - len(sfx))))[:N]
 rv, rm, rs = gated_rms(voice), gated_rms(music), gated_rms(sfx, -45)
-gm = 0.5 * rv / rm; gs = 0.5 * rv / rs
+gm = 0.25 * rv / rm; gs = 0.30 * rv / rs
 pv = float(np.abs(voice).max()); ps = float(np.abs(sfx * gs).max())
-if ps > 0.7 * pv: gs *= 0.7 * pv / ps
+if ps > 0.55 * pv: gs *= 0.55 * pv / ps
 mix = voice + music * gm + sfx * gs
 print(f"voice gated RMS {20*np.log10(rv):.1f} dBFS | music {db(gated_rms(music*gm), rv):+.1f} dB vs voice | "
       f"sfx {db(gated_rms(sfx*gs, -45), rv):+.1f} dB vs voice | sfx peak {db(np.abs(sfx*gs).max(), pv):+.1f} dB vs voice peak | mix peak {np.abs(mix).max():.2f}")
